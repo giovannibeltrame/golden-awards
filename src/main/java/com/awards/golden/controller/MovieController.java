@@ -54,7 +54,7 @@ public class MovieController {
 
 	@DeleteMapping("/{idMovie}")
 	public void deleteMovie(@PathVariable(value = "idMovie") Long idMovie) {
-		movieRepository.findById(idMovie).ifPresent(movie -> movieRepository.deleteById(idMovie));
+		movieRepository.findById(idMovie).ifPresent(movie -> movieRepository.delete(movie));
 	}
 	
 	@PostMapping("upload-file")
